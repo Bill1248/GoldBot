@@ -1,0 +1,45 @@
+# setup venv
+
+python -m venv venv
+
+#activate venv 
+source venv/bin/activate
+
+# save venv
+pip freeze > requirements.txt
+
+# exit vent
+deactivate
+
+
+# install telegramm bot
+pip install python-telegram-bot --upgrade
+
+
+# DOCKER
+
+# Создать Dockerfile и .dockerignore
+
+# Сборка (Build)
+docker build -t gold-telegram-bot .
+
+# Запуск (Run)
+docker run -d --name gold-running-bot -e BOT_TOKEN="12345:ABC-xyz..." gold-telegram-bot
+
+# Проверка
+docker ps
+
+# Смотрим логи (logs)
+docker logs gold-running-bot
+docker logs -f gold-running-bot # в реальном времени
+
+# Остановка контейнера (stop)
+docker stop gold-running-bot
+# Старт контейнера
+docker start gold-running-bot
+
+# Удаление контейнера (rm)
+docker stop gold-running-bot
+docker rm gold-running-bot
+
+
